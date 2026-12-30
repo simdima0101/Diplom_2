@@ -37,3 +37,5 @@ class TestCreateOrder:
         response = OrderMethods.create_with_auth([INVALID_INGREDIENT_HASH], token)
 
         assert response.status_code == 500
+        # При этой ошибке сервер возвращает HTML, а не JSON, поэтому проверяем текст ответа
+        assert Messages.SERVER_ERROR in response.text
